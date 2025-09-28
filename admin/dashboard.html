@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+<body>
+    <div class="container">
+        <title>Admin Dashboard 
+        <link rel="stylesheet" href="/tour-companion/admin/admin.css">
+        <link rel="stylesheet" href="assets/css/style.css">
+    </head>
+    <body class="admin-layout">
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1>Admin Dashboard</h1>
+            </div>
+            <div class="topbar-right">
+                <span id="adminWelcome" class="muted"></span>
+                <button id="logoutBtn" class="action-btn">Sign out</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <nav>
+                    <ul>
+                        <li><a href="dashboard.html" class="active">Overview</a></li>
+                        <li><a href="bookings.html">Bookings</a></li>
+                        <li><a href="users.html">Users</a></li>
+                        <li><a href="reports.html">Reports</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <section class="content-area">
+                <div class="kpi-cards">
+                    <div class="kpi-card">
+                        <div class="kpi-title">Total Bookings</div>
+                        <div class="kpi-value">482</div>
+                        <div class="kpi-sub">+4.2% vs last month</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Total Revenue</div>
+                        <div class="kpi-value">$684,000</div>
+                        <div class="kpi-sub">+6.8% vs last month</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Active Trips</div>
+                        <div class="kpi-value">176</div>
+                        <div class="kpi-sub">Realtime</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">New Users</div>
+                        <div class="kpi-value">64</div>
+                        <div class="kpi-sub">This month</div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-block">
+                        <h2>Bookings vs Cancellations</h2>
+                        <img src="https://dummyimage.com/600x260/cccccc/888888&text=Bookings+Chart" alt="Bookings Chart" />
+                    </div>
+                    <div class="chart-block">
+                        <h2>Revenue by Tier</h2>
+                        <img src="https://dummyimage.com/600x260/cccccc/888888&text=Revenue+Chart" alt="Revenue Chart" />
+                    </div>
+                </div>
+
+                <div class="tables-row">
+                    <div class="table-panel">
+                        <h3>Recent Bookings</h3>
+                        <table class="table-admin" id="recentBookings">
+                            <thead>
+                                <tr><th>ID</th><th>User</th><th>Tour</th><th>Date</th><th>Status</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1012</td><td>Alice Smith</td><td>Rome Adventure</td><td>2025-09-15</td><td>Confirmed</td></tr>
+                                <tr><td>1011</td><td>Bob Johnson</td><td>Petra Trek</td><td>2025-09-10</td><td>Pending</td></tr>
+                                <tr><td>1010</td><td>Maria Lopez</td><td>Bali Beaches</td><td>2025-09-06</td><td>Cancelled</td></tr>
+                            </tbody>
+                        </table>
+                        <div class="panel-actions">
+                            <button id="exportBookings" class="action-btn">Export CSV</button>
+                        </div>
+                    </div>
+
+                    <div class="table-panel">
+                        <h3>Recent Users</h3>
+                        <table class="table-admin" id="recentUsers">
+                            <thead>
+                                <tr><th>Name</th><th>Email</th><th>Tier</th><th>Joined</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Priya Sharma</td><td>priya@email.com</td><td>Platinum</td><td>2024-03-12</td></tr>
+                                <tr><td>Alex Roy</td><td>alex@email.com</td><td>Gold</td><td>2023-11-02</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="action-btn">Create Report</button>
+                    <button class="action-btn">Send Notification</button>
+                    <button class="action-btn">Manage Promotions</button>
+                </div>
+            </section>
+        </div>
+
+        <footer class="footer-admin">
+            <div>© 2025 Tour Companion — Admin</div>
+        </footer>
+
+        <script>
+        
+            const adminWelcome = document.getElementById('adminWelcome');
+            const adminUser = JSON.parse(sessionStorage.getItem('loggedInUser') || 'null');
+            if (adminUser && adminWelcome) adminWelcome.textContent = `Hi, ${adminUser.fullName || adminUser.email}`;
+
+
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) logoutBtn.addEventListener('click', () => {
+                try { sessionStorage.removeItem('loggedInUser'); localStorage.removeItem('rememberedUser'); } catch(e){}
+                window.location.href = '/tour-companion/login.html';
+            });
+            
+        
+            function tableToCSV(table) {
+                const rows = Array.from(table.querySelectorAll('tr'));
+                return rows.map(r => Array.from(r.querySelectorAll('th,td')).map(c => '"'+(c.textContent.trim().replace(/"/g,'""'))+'"').join(',')).join('\n');
+            }
+            document.getElementById('exportBookings')?.addEventListener('click', () => {
+                const table = document.getElementById('recentBookings');
+                const csv = tableToCSV(table);
+                const blob = new Blob([csv], {type: 'text/csv;charset=utf-8;'});
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = 'recent_bookings.csv'; document.body.appendChild(a); a.click(); a.remove();
+                URL.revokeObjectURL(url);
+            });
+        </script>
+    </body>
+    </html>

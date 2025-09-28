@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Tour Companion — Reports &amp; Analytics</title>
+	<link rel="stylesheet" href="/tour-companion/admin/admin.css">
+</head>
+<body class="admin-layout">
+	<header class="topbar">
+		<div class="topbar-left">
+			<h1>Reports & Analytics</h1>
+		</div>
+		<div class="topbar-right">
+			<button id="logoutBtn" class="action-btn">Sign out</button>
+		</div>
+	</header>
+	<div class="main-content">
+		<aside class="sidebar">
+			<nav>
+				<ul>
+					<li><a href="dashboard.html">Overview</a></li>
+					<li><a href="bookings.html">Bookings</a></li>
+					<li><a href="users.html">Users</a></li>
+					<li><a href="reports.html" class="active">Reports</a></li>
+				</ul>
+			</nav>
+		</aside>
+		<section class="content-area">
+			<section class="reports-header">
+				<h1>Monthly Performance</h1>
+				<div>
+					<label for="month">Month:</label>
+					<select id="month" name="month">
+						<option selected>August 2025</option>
+						<option>July 2025</option>
+						<option>June 2025</option>
+					</select>
+					<button type="button">Export CSV</button>
+					<button type="button">Export PDF</button>
+				</div>
+			</section>
+
+			<section class="key-metrics">
+				<div class="metric-card">
+					<div>Total Bookings</div>
+					<div><strong>482</strong></div>
+				</div>
+				<div class="metric-card">
+					<div>Total Revenue</div>
+					<div><strong>$684K</strong></div>
+				</div>
+				<div class="metric-card">
+					<div>Customer Satisfaction</div>
+					<div><strong>4.7/5</strong></div>
+				</div>
+				<div class="metric-card">
+					<div>Active Trips</div>
+					<div><strong>176</strong></div>
+				</div>
+			</section>
+
+			<section class="charts-section">
+				<div class="chart-block">
+					<h2>Bookings vs Cancellations</h2>
+					<img src="https://dummyimage.com/500x180/cccccc/888888&text=Line+Chart+Placeholder" alt="Bookings vs Cancellations Chart">
+				</div>
+				<div class="chart-block">
+					<h2>Revenue by Tier</h2>
+					<img src="https://dummyimage.com/500x180/cccccc/888888&text=Bar+Chart+Placeholder" alt="Revenue by Tier Chart">
+				</div>
+			</section>
+
+			<section class="quick-insights">
+				<h2>Quick Insights</h2>
+				<ul>
+					<li>Top destination: Paris (56 bookings)</li>
+					<li>Peak booking day: 14 Aug</li>
+					<li>Best-performing tier: Platinum (+18% revenue vs last month)</li>
+				</ul>
+			</section>
+
+			<section class="downloads">
+				<button type="button">Download CSV</button>
+				<button type="button">Download PDF</button>
+			</section>
+		</section>
+	</div>
+
+	  <footer class="footer-admin">
+            <div>© 2025 Tour Companion — Admin</div>
+        </footer>
+</body>
+</html>
+

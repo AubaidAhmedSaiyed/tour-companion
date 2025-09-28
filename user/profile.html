@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Tour Companion — Profile Settings</title>
+	<link rel="stylesheet"  href="user.css"/>
+</head>
+<body>
+	<nav class="navbar">
+		<div class="logo">Tour Companion</div>
+		<ul class="nav-links">
+			<li><a href="dashboard.html">Dashboard</a></li>
+			<li><a href="profile.html">Profile</a></li>
+			<li><a href="bookings.php">Bookings</a></li>
+			<li><a href="../index.html">Home</a></li>
+			<li><a href="../contact.html">Contact</a></li>
+			<li><a href="../login.html">Logout</a></li>
+		</ul>
+	</nav>
+
+	<main>
+		<section class="profile-header">
+			<h1>My Profile</h1>
+			<p>Manage your account details and preferences</p>
+			<div class="profile-actions">
+				<button type="button">Save changes</button>
+				<button type="button">Cancel</button>
+			</div>
+		</section>
+
+		<section class="basic-info">
+			<h2>Basic Info</h2>
+			<form id="profileForm" method="POST" action="/api/update-profile.php">
+				<label for="fullName">Full Name</label>
+				<input type="text" id="fullName" name="name" value="" required>
+
+				<label for="email">Email</label>
+				<input type="email" id="email" name="email" value="" readonly>
+
+				<label for="phone">Phone</label>
+				<input type="text" id="phone" name="phone" value="" required>
+
+				<label for="password">Password</label>
+				<input type="password" id="password" name="password" placeholder="Enter new password">
+
+				<button type="submit">Save Changes</button>
+			</form>
+		</section>
+
+		<section class="travel-preferences">
+			<h2>Travel Preferences</h2>
+			<form>
+				<label for="departure">Default Departure City/Airport</label>
+				<input type="text" id="departure" name="departure" value="Delhi">
+
+				<label for="seat">Seat Preference</label>
+				<select id="seat" name="seat">
+					<option>Aisle</option>
+					<option>Window</option>
+					<option selected>No preference</option>
+				</select>
+
+				<label for="meal">Meal Preference</label>
+				<input type="text" id="meal" name="meal" value="Vegetarian">
+
+				<label for="languages">Languages Spoken</label>
+				<input type="text" id="languages" name="languages" value="English, Hindi">
+			</form>
+		</section>
+
+		<section class="activity-snapshot">
+			<h2>Activity Snapshot</h2>
+			<ul>
+				<li>Total trips booked: <strong>8</strong></li>
+				<li>Last trip taken: <strong>Paris, 10 Jul 2025</strong></li>
+				<li>Loyalty points balance: <strong>3200</strong></li>
+			</ul>
+		</section>
+
+		<section class="security-privacy">
+			<h2>Security & Privacy</h2>
+			<button type="button">Delete my account</button>
+		</section>
+	</main>
+
+	<footer class="footer">
+    <div class="footer-container">
+        <!-- Brand -->
+        <div class="footer-section footer-brand">
+            <h3>Tour Companion</h3>
+            <p>© 2025 Tour Companion. All rights reserved.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-section footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../services.html">Services</a></li>
+                <li><a href="../resources.html">Resources</a></li>
+                <li><a href="../subscription.html">Subscription</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer-section footer-contact">
+            <h4>Contact</h4>
+            <p>Email: <a href="mailto:info@tourcompanion.com">info@tourcompanion.com</a></p>
+            <p>Phone: <a href="tel:+1234567890">+1 234 567 890</a></p>
+        </div>
+
+        <!-- Social Media -->
+        <div class="footer-section footer-social">
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <a href="#" aria-label="Twitter">🐦</a>
+                <a href="#" aria-label="Instagram">📷</a>
+                <a href="#" aria-label="TikTok">📱</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+	<script>
+		document.addEventListener('DOMContentLoaded', () => {
+			fetch('/api/get-profile.php')
+				.then(response => response.json())
+				.then(data => {
+					document.getElementById('fullName').value = data.name;
+					document.getElementById('email').value = data.email;
+					document.getElementById('phone').value = data.phone;
+				})
+				.catch(error => console.error('Error loading profile data:', error));
+		});
+	</script>
+</body>
+</html>

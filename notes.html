@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="/tour-companion/assets/css/style2.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Floating Sticky Notes</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f4f4f4;
+    }
+    #addNoteBtn {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        padding: 10px 20px;
+        font-size: 16px;
+        background: #4682B4;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+    .note {
+        width: 180px;
+        height: 120px;
+        background: #fff8a6;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        position: fixed;
+        padding: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        resize: both;
+        overflow: auto;
+        cursor: move;
+    }
+    .note textarea {
+        width: 100%;
+        height: 80%;
+        border: none;
+        background: transparent;
+        resize: none;
+        outline: none;
+        font-size: 14px;
+    }
+    .deleteBtn {
+        background: red;
+        color: white;
+        border: none;
+        padding: 3px 6px;
+        border-radius: 3px;
+        font-size: 12px;
+        float: right;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Tour Companion</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="subscription.html">Subscription</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html" style="border:1px solid darkblue">Login</a></li>
+            <li><a href="registration.html" style="border:1px solid darkblue">Signup</a></li>
+        </ul>
+    </nav>
+
+<button id="addNoteBtn">+ Add Note</button>
+
+<script>
+    const addNoteBtn = document.getElementById('addNoteBtn');
+    let notes = JSON.parse(localStorage.getItem('notes')) || [];
+
+    function createNote(id, content, left, top) {
+        const note = document.createElement('div');
+        note.className = 'note';
+        note.style.left = left || '20px';
+        note.style.top = top || '20px';
+        note.setAttribute('data-id', id);
+
+        note.innerHTML = `
+            <button class="deleteBtn">X</button>
+            <textarea>${content || ''}</textarea>
+        `;
+
+        document.body.appendChild(note);
+
+        const textarea = note.querySelector('textarea');
+        textarea.addEventListener('input', () => updateNote(id, textarea.value, note.style.left, note.style.top));
+
+        const deleteBtn = note.querySelector('.deleteBtn');
+        deleteBtn.addEventListener('click', () => {
+            notes = notes.filter(n => n.id !== id);
+            localStorage.setItem('notes', JSON.stringify(notes));
+            note.remove();
+        });
+
+        makeDraggable(note, id);
+    }
+
+    function updateNote(id, content, left, top) {
+        const note = notes.find(n => n.id === id);
+        if (note) {
+            note.content = content;
+            note.left = left;
+            note.top = top;
+        }
+        localStorage.setItem('notes', JSON.stringify(notes));
+    }
+
+    function makeDraggable(element, id) {
+        let offsetX, offsetY;
+        element.addEventListener('mousedown', (e) => {
+            offsetX = e.clientX - element.offsetLeft;
+            offsetY = e.clientY - element.offsetTop;
+
+            function mouseMoveHandler(e) {
+                element.style.left = e.clientX - offsetX + 'px';
+                element.style.top = e.clientY - offsetY + 'px';
+                updateNote(id, element.querySelector('textarea').value, element.style.left, element.style.top);
+            }
+
+            function mouseUpHandler() {
+                document.removeEventListener('mousemove', mouseMoveHandler);
+                document.removeEventListener('mouseup', mouseUpHandler);
+            }
+
+            document.addEventListener('mousemove', mouseMoveHandler);
+            document.addEventListener('mouseup', mouseUpHandler);
+        });
+    }
+
+    addNoteBtn.addEventListener('click', () => {
+        const id = Date.now();
+        const noteObj = { id, content: '', left: '20px', top: '20px' };
+        notes.push(noteObj);
+        localStorage.setItem('notes', JSON.stringify(notes));
+        createNote(id);
+    });
+
+    notes.forEach(n => createNote(n.id, n.content, n.left, n.top));
+</script>
+</body>
+</html>

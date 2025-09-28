@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Login</h2>
+    <form id="loginForm" method="post" action="login.php">
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter password" required>
+
+            <label>
+                <input type="checkbox" name="remember"> Remember Me
+            </label>
+
+            <button type="submit">Login</button>
+
+        </form>
+        <span class="link-log">Don't have an account? <a href="registration.html" class="link">Signup</a></span>
+    </div>
+     <div style="position: absolute; top: 20px; left: 20px;">
+        <a href="index.html" class="back-to-home" style=" 
+  background: #93d5fe;   
+  color:#171717;           
+  border: none;
+  padding: 8px 16px;
+  border-radius: 10px; 
+  opacity: 0.5;         
+  transition: 0.3s;
+  border:0.5px,solid,blue;
+">Back to Home</a>
+    </div>
+
+    <!-- <script>
+        const loginForm = document.getElementById('loginForm');
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const email = loginForm.email.value;
+            const password = loginForm.password.value;
+            const remember = loginForm.remember.checked;
+
+    
+            const users = JSON.parse(localStorage.getItem('registrations') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+             
+                sessionStorage.setItem('loggedInUser', JSON.stringify(user));
+
+    
+                if (remember) {
+                    localStorage.setItem('rememberedUser', JSON.stringify(user));
+                } else {
+                    localStorage.removeItem('rememberedUser');
+                }
+
+                alert("Login successful!");
+                window.location.href = "admin/dashboard.html";
+            } else {
+                alert("Invalid email or password!");
+            }
+        });
+
+        const remembered = JSON.parse(localStorage.getItem('rememberedUser'));
+        if (remembered) {
+            sessionStorage.setItem('loggedInUser', JSON.stringify(remembered));
+            window.location.href = "admin/dashboard.html";
+        }
+    </script> -->
+</body>
+</html>

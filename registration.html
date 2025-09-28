@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignUp Page</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Create Account</h2>
+    <form id="signupForm" method="POST" action="tour_companion/registration.php">
+
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="Enter Full Name" required>
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Enter email" required>
+
+            <label>Phone Number</label>
+            <input type="number" name="phone" placeholder="Enter phone number" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter password" required>
+
+            <label>Confirm Password</label>
+            <input type="password" name="confirm_password" placeholder="Confirm password" required>
+
+            <button type="submit">Signup</button>
+        </form>
+
+        <span class="link-log">Already have an account? <a href="login.html" class="link">Login</a></span>
+    </div>
+
+    <div style="position: absolute; top: 20px; left: 20px;">
+        <a href="index.html" class="back-to-home" style=" 
+  background: #93d5fe;   
+  color:#171717;           
+  border: none;
+  padding: 8px 16px;
+  border-radius: 10px; 
+  opacity: 0.5;         
+  transition: 0.3s;
+  border:0.5px,solid,blue;
+">Back to Home</a>
+    </div>
+<!-- 
+    <script>
+        const form = document.getElementById('signupForm');
+        const display = document.getElementById('jsonDisplay');
+
+        function updateDisplay() {
+            const users = JSON.parse(localStorage.getItem('registrations') || '[]');
+            display.textContent = JSON.stringify(users, null, 4);
+        }
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const fullName = form.fullName.value;
+            const email = form.email.value;
+            const phone = form.phone.value;
+            const password = form.password.value;
+            const confirmPassword = form.confirm_password.value;
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match");
+                return;
+            }
+
+            const newUser = { fullName, email, phone, password };
+            const users = JSON.parse(localStorage.getItem('registrations') || '[]');
+
+        
+            if(users.some(u => u.email === email)){
+                alert("Email already registered!");
+                return;
+            }
+
+            users.push(newUser);
+            localStorage.setItem('registrations', JSON.stringify(users));
+            alert("Registration successful!");
+            form.reset();
+            updateDisplay();
+        });
+
+        updateDisplay();
+    </script> -->
+</body>
+</html>
